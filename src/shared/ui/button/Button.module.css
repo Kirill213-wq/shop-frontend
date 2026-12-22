@@ -1,0 +1,38 @@
+.decline-button{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+
+    width : 26.8vw;
+    height: 11.6vh;
+    border: 1.5px solid #000;
+    border-radius: 100px;
+    background-color: #FFFF;
+
+    color: #0C122A;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    cursor: pointer;
+
+}
+
+.login-button{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    
+    width: 19vw;
+    height: 11.6vh;
+    border: 1.5px solid #000;
+    border-radius: 100px;
+    background-color: #000;
+
+    color: #FFFF;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    cursor: pointer;
+}

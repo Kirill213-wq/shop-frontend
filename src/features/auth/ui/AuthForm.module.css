@@ -1,0 +1,28 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field input {
+    padding: 8px 12px;
+    border: 1px solid;
+    border-radius: 6px;
+}
+
+.error {
+    color: #55cce0;
+    font-size: 14px;
+}
+
+.notice {
+    color: #55cce0;
+    font-size: 14px;
+}

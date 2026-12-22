@@ -1,0 +1,14 @@
+
+
+.input-form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 75.6vw;
+    height: 11.3vh;
+    background-color: #FFFF;
+    border: 1px solid #CED0D4;
+    border-radius: 4px;
+}
