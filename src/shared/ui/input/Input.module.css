@@ -1,6 +1,53 @@
 
+.default-form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: 18vw;
+    height: 11.4;
+    gap: 8px;
+}
+
+
+.email-p{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    size: 400px;
+    font-weight: 400;
+}
 
 .input-form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 87vw;
+    height: 11.3vh;
+    background-color: #FFFF;
+    border: 1px solid #CED0D4;
+    border-radius: 4px;
+}
+
+
+.error-form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: 18vw;
+    height: 11.4;
+    gap: 8px;
+}
+
+
+.input-error-form{
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -9,6 +56,17 @@
     width: 75.6vw;
     height: 11.3vh;
     background-color: #FFFF;
-    border: 1px solid #CED0D4;
+    border: 1px solid #B62D11;
     border-radius: 4px;
+}
+
+.error-description{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+
+    color: #B62D11;
+    font-weight: 400;
+    width: 14px;  
 }
