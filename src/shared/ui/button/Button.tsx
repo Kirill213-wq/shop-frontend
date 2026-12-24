@@ -1,23 +1,29 @@
-import { Spinner } from "../spinner/Spinner"
-import { useState } from "react"
-import styles from "./Button.module.css"
+import type { ButtonHTMLAttributes } from "react";
+import { Spinner } from "../spinner/Spinner";
+import styles from "./Button.module.css";
 
-
-export function DeclineButton(){
-    return(
-
-        <button
-            type = "button"
-            className="decline-button"
-            onClick= {Spinner}>Відмінити</button>
-    )
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+	variant?: "primary" | "outline";
+	isLoading?: boolean;
 }
 
-export function LogIn(){
-
-    return(
-        <button type="button" className="login-button">
-
-        </button>
-    )
+export function Button({
+	variant = "primary",
+	isLoading = false,
+	disabled,
+	children,
+	...props
+}: ButtonProps) {
+	return (
+		<button
+			type="button"
+			className={`${styles.button} ${styles[variant]}`}
+			disabled={disabled || isLoading}
+			aria-busy={isLoading}
+			{...props}
+		>
+			{isLoading && <Spinner />}
+			{children}
+		</button>
+	);
 }

@@ -1,31 +1,25 @@
 .tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    padding: 4px;
-    margin-bottom: 18px;
-    border-radius: 10px;
-    background: #ffffff;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 5px;
 }
 
 .tab {
-    padding: 9px 12px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: #4b5563;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.tab:hover {
-    color: #1f2937;
+	padding: 0;
+	border: none;
+	background: none;
+	color: var(--color-muted);
+	cursor: pointer;
 }
 
 .active {
-    background: #f3f4f6;
-    color: #1f2937;
-    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.12);
+	color: var(--color-text);
+}
+
+/* збільшуємо зону натискання, вигляд не змінюється */
+@media (pointer: coarse) {
+	.tab {
+		margin-block: -8px;
+		padding-block: 8px;
+	}
 }

@@ -1,0 +1,61 @@
+/* прокручується саме overlay: з відкритою клавіатурою видно всі поля і кнопки */
+.overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	display: flex;
+	padding: 16px;
+	overflow: hidden auto;
+	background-color: var(--color-overlay);
+	backdrop-filter: blur(4px);
+}
+
+.content {
+	width: 100%;
+	max-width: var(--modal-width);
+	margin: auto;
+	padding: 16px 36px 16px 24px;
+	border-radius: 10px;
+	background-color: var(--color-background);
+	box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+	outline: none;
+}
+
+.header {
+	position: relative;
+	margin-bottom: calc(var(--section-gap) - 12px);
+	padding-right: 16px;
+}
+
+.title {
+	margin: 0;
+	font-size: var(--title-size);
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.close {
+	position: absolute;
+	top: -14px;
+	right: -30px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: none;
+	background: none;
+	color: var(--color-text);
+	cursor: pointer;
+}
+
+@media (max-width: 480px) {
+	.content {
+		padding: 16px 20px;
+	}
+
+	.close {
+		right: -16px;
+	}
+}

@@ -1,14 +1,6 @@
-const sessionEvents = new EventTarget();
+import { createAction } from "@reduxjs/toolkit";
 
-export function emitSessionExpired(): void {
-    sessionEvents.dispatchEvent(new Event("auth:session-expired"));
-}
-
-export function onSessionExpired(listener: () => void): () => void {
-    const handler = () => listener();
-    sessionEvents.addEventListener("auth:session-expired", handler)
-
-    return () => {
-        sessionEvents.removeEventListener("auth:session-expired", handler);
-    };
-}
+// hadToken = refresh-токен був, але сервер його не прийняв
+export const sessionExpired = createAction<{ hadToken: boolean }>(
+	"session/expired",
+);

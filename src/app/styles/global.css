@@ -1,3 +1,23 @@
-body.modal-open {
-    overflow: hidden;
+@import "./fonts.css";
+@import "./tokens.css";
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-base);
+	background-color: var(--color-hero-bg);
+	color: var(--color-text);
+}
+
+/* react-modal сам додає цей клас, поки вікно відкрите */
+body.ReactModal__Body--open {
+	overflow: hidden;
+}
+
+button,
+input {
+	font: inherit;
 }

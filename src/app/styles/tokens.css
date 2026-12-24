@@ -1,0 +1,53 @@
+:root {
+	--color-primary: #0c122a;
+	--color-text: #0c122a;
+	--color-muted: #9ea0aa;
+	--color-border: #ced0d4;
+	--color-icon: #6d717f;
+	--color-error: #c23b1e;
+	--color-success: #2e7d4f;
+	--color-background: #ffffff;
+	--color-hero-bg: #cdd5dd;
+	--color-overlay: rgb(12 18 42 / 70%);
+	--font-base: "Manrope Variable", system-ui, sans-serif;
+
+	/* розміри, які підлаштовуються під екран */
+	--control-height: 40px;
+	--text-size: 14px;
+	--title-size: 20px;
+	--modal-width: 448px;
+	--section-gap: 42px;
+	--page-gap: clamp(16px, 2.8vw, 40px);
+}
+
+/* телефони */
+@media (max-width: 480px) {
+	:root {
+		--title-size: clamp(16px, 4.8vw, 18px);
+		--section-gap: 28px;
+	}
+}
+
+/* сенсорні екрани: у більші кнопки й поля легше влучити пальцем */
+@media (pointer: coarse) {
+	:root {
+		--control-height: 48px;
+	}
+}
+
+/* низький екран: горизонтальний телефон або відкрита клавіатура */
+@media (max-height: 480px) {
+	:root {
+		--section-gap: 20px;
+	}
+}
+
+/* великі монітори */
+@media (min-width: 1920px) {
+	:root {
+		--control-height: 48px;
+		--text-size: 16px;
+		--title-size: 24px;
+		--modal-width: 520px;
+	}
+}

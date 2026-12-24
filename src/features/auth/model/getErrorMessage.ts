@@ -1,21 +1,14 @@
-const messages: Record<number, string> = {
-    400: 'Перевірте дані',
-    401: 'Неверний email або пароль',
-    403: 'Підтвердіть свій email, щоб увійти',
-    409: 'Цій email вже зайнятий',
-    429: 'Багато спроб, спробуйте пізніше',
-};
+import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 
-export const getErrorMessage = (error: unknown) => {
-    if (typeof error === 'object' && error !== null && 'status' in error)
+// спільний текст для помилок мережі та сервера
+export function getErrorMessage(error: unknown): string {
+	const { status } = error as FetchBaseQueryError;
 
-        if (status === 'FETCH_ERROR' || status === 'TIMEOUT_ERROR') {
-            return 'Нема звязку з сервером.';
-        }
-
-        if (typeof status === 'number') {
-            return messages[status] ?? 'Помилка сервера';
-        }
-        return 'Щось пішло не так';
-    };
-
+	if (status === "FETCH_ERROR" || status === "TIMEOUT_ERROR") {
+		return "Не вдалося з'єднатися із сервером";
+	}
+	if (typeof status === "number" && status >= 500) {
+		return "Помилка сервера. Спробуйте пізніше";
+	}
+	return "Щось пішло не так. Спробуйте ще раз";
+}

@@ -1,36 +1,54 @@
-import { baseApi } from '../../../shared/api/baseApi';
+import { userApi } from "../../../entities/user/api/userApi";
+import { baseApi } from "../../../shared/api/baseApi";
 import type {
-  LoginRequest,
-  RegisterRequest,
-  ResendVerificationRequest,
-  VerifyEmailRequest,
-} from '../types/auth';
+	LoginRequest,
+	RegisterRequest,
+	ResendVerificationRequest,
+	VerifyEmailRequest,
+} from "../types/auth";
 
 export const authApi = baseApi.injectEndpoints({
-  endpoints: (build: { mutation: }) => ({
-    register: build.mutation<void, RegisterRequest>({
-      query: (body: any) => ({ url: '/auth/register', method: 'POST', body }),
-    }),
-    resendVerification: build.mutation<void, ResendVerificationRequest>({
-      query: (body: any) => ({ url: '/auth/resend-verification', method: 'POST', body }),
-    }),
-    verifyEmail: build.mutation<void, VerifyEmailRequest>({
-      query: (body: any) => ({ url: '/auth/verify-email', method: 'POST', body }),
-      invalidatesTags: (_result: any, error: any) => (error ? [] : ['User']),
-    }),
-    login: build.mutation<void, LoginRequest>({
-      query: (body: any) => ({ url: '/auth/login', method: 'POST', body }),
-      invalidatesTags: (_result: any, error: any) => (error ? [] : ['User']),
-    }),
-    logout: build.mutation<void, void>({
-      query: () => ({ url: '/auth/logout', method: 'POST' }),
-      async onQueryStarted(_arg: any, { dispatch, queryFulfilled }: any) {
-        try {
-          await queryFulfilled;
-          dispatch(baseApi.util.resetApiState());
-        } catch {
-        }
-      },
-    }),
-  }),
+	endpoints: (builder) => ({
+		register: builder.mutation<void, RegisterRequest>({
+			query: (body) => ({ url: "/auth/register", method: "POST", body }),
+		}),
+		resendVerification: builder.mutation<void, ResendVerificationRequest>({
+			query: (body) => ({
+				url: "/auth/resend-verification",
+				method: "POST",
+				body,
+			}),
+		}),
+		verifyEmail: builder.mutation<void, VerifyEmailRequest>({
+			query: (body) => ({ url: "/auth/verify-email", method: "POST", body }),
+			// після успіху знову запитати GET /auth/me
+			invalidatesTags: (_result, error) => (error ? [] : ["Me"]),
+		}),
+		login: builder.mutation<void, LoginRequest>({
+			query: (body) => ({ url: "/auth/login", method: "POST", body }),
+			invalidatesTags: (_result, error) => (error ? [] : ["Me"]),
+		}),
+		logout: builder.mutation<void, void>({
+			query: () => ({ url: "/auth/logout", method: "POST" }),
+			// після виходу очищаємо користувача, Header оновлюється одразу
+			async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
+				try {
+					await queryFulfilled;
+					dispatch(
+						userApi.util.updateQueryData("getMe", undefined, () => null),
+					);
+				} catch {
+					// вийти не вдалося: користувач лишається в Header
+				}
+			},
+		}),
+	}),
 });
+
+export const {
+	useRegisterMutation,
+	useResendVerificationMutation,
+	useVerifyEmailMutation,
+	useLoginMutation,
+	useLogoutMutation,
+} = authApi;

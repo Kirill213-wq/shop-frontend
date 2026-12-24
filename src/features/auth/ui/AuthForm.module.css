@@ -1,28 +1,57 @@
-.form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 100%;
+.link {
+	display: block;
+	width: fit-content;
+	padding: 0;
+	border: none;
+	background: none;
+	font-size: var(--text-size);
+	line-height: 1.43;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	color: var(--color-muted);
 }
 
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+button.link {
+	cursor: pointer;
 }
 
-.field input {
-    padding: 8px 12px;
-    border: 1px solid;
-    border-radius: 6px;
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: var(--section-gap);
 }
 
-.error {
-    color: #55cce0;
-    font-size: 14px;
+.terms {
+	max-width: 22em;
+	margin: 16px 0 0;
+	font-size: var(--text-size);
+	line-height: 1.29;
+	color: var(--color-muted);
 }
 
-.notice {
-    color: #55cce0;
-    font-size: 14px;
+.terms span {
+	color: var(--color-error);
+}
+
+.message {
+	margin-top: 16px;
+}
+
+.message p {
+	margin: 0;
+}
+
+/* на телефоні кнопки займають усю ширину вікна */
+@media (max-width: 480px) {
+	.actions > * {
+		flex-grow: 1;
+	}
+}
+
+@media (pointer: coarse) {
+	button.link {
+		margin-block: -12px;
+		min-height: 44px;
+	}
 }

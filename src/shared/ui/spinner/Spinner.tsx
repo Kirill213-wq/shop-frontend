@@ -1,5 +1,5 @@
-import './Spinner.module.css'
+import styles from "./Spinner.module.css";
 
-export const Spinner = () => {
-    return <span className = "Spinner" role = "status" aria-label='Loading'/>
+export function Spinner() {
+	return <span className={styles.spinner} aria-hidden="true" />;
 }

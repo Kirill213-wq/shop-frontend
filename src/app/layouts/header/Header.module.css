@@ -1,41 +1,53 @@
-* {
-  padding: 0;
-  box-sizing: border-box;
-}
-body {
-  background: #cdd5df;
-  font-family: Arial, sans-serif;
-}
 .header {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    width: 94.4vw;
-    height: 7.52vh;
-    background-color: #FFFFFF;
-    border: 1px solid #E4E4E7;
-    padding: 1.17vh 2.8vw 1.17vh 2.8vw;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 60px;
+	max-width: 1760px;
+	margin: clamp(16px, 2.2vw, 32px) var(--page-gap) 0;
+	padding: 8px var(--page-gap);
+	border-radius: 30px;
+	background-color: var(--color-background);
 }
-header.nav-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    width: 19.19vw;
-    height: 26.6vh;
-    font-size: 14px;
-    font-weight: 500;
+
+.logo {
+	font-size: clamp(16px, 1.4vw + 10px, 20px);
+	font-weight: 700;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--color-text);
 }
-header.logo {
-    width: 7.9vw;
-    height: 32.8vh;
+
+.user {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-width: 0;
 }
-header.nav-right {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    width: 19.19vw;
-    height: 68.75vh
+
+.name {
+	overflow: hidden;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.login {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--control-height);
+	height: var(--control-height);
+	padding: 0;
+	border: none;
+	background: none;
+	cursor: pointer;
+}
+
+/* на дуже широкому екрані Header стоїть по центру */
+@media (min-width: 1840px) {
+	.header {
+		margin-inline: auto;
+	}
 }

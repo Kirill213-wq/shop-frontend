@@ -1,0 +1,18 @@
+.message {
+	margin: 0 0 16px;
+	font-size: var(--text-size);
+	line-height: 1.43;
+	overflow-wrap: anywhere;
+}
+
+.default {
+	color: var(--color-muted);
+}
+
+.error {
+	color: var(--color-error);
+}
+
+.success {
+	color: var(--color-success);
+}

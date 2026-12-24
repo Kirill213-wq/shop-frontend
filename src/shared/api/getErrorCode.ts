@@ -1,17 +1,7 @@
-export async function getErrorCode(error: unknown) {
-    if(!(typeof error === 'object' && error !== null)) {
-        return undefined;
-    }
+import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 
-    const record = error as Record<string, unknown>;
-
-    if(typeof record.data === "string" && record.data.length > 0) {
-        return record.data;
-    }
-
-    if(typeof record.code === "string" && record.code.length > 0) {
-        return record.code;
-    }
-
-    return undefined;
+// бекенд кладе код помилки в поле data: { message: "...", data: "EMAIL_TAKEN" }
+export function getErrorCode(error: FetchBaseQueryError): string | undefined {
+	const body = error.data as { data?: string } | undefined;
+	return body?.data;
 }

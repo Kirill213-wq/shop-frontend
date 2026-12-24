@@ -1,18 +1,22 @@
-export interface RegisterRequest {
-    email: string;
-    password: string;
-}
+export type LoginRequest = {
+	email: string;
+	password: string;
+};
 
-export interface RegisterFormValues extends RegisterRequest {
-    confirmPassword: string;
-}
+export type RegisterRequest = {
+	firstName: string;
+	email: string;
+	password: string;
+};
 
-export type LoginRequest = RegisterRequest
+export type RegisterValues = RegisterRequest & {
+	confirmPassword: string; // тільки для перевірки у формі, на сервер не йде
+};
 
-export interface VerifyEmailRequest {
-    token: string;
-}
+export type ResendVerificationRequest = {
+	email: string;
+};
 
-export interface ResendVerificationRequest {
-    email: string;
-}
+export type VerifyEmailRequest = {
+	token: string;
+};
