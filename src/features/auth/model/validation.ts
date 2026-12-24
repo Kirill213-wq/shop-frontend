@@ -1,6 +1,7 @@
 export const emailRules = {
     required: 'Введіть email',
     pattern: {
+        pattern: /^\S+@\S+\.\S+$/,
         message: 'Невірний email',
     },
 };
